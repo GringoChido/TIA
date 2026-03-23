@@ -1,71 +1,106 @@
-import React from 'react';
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { View, StyleSheet, Platform } from 'react-native';
+import { colors } from '@/src/constants/colors';
+import { borders } from '@/src/constants/borders';
+import { fontFamilies } from '@/src/constants/typography';
+import { MessageCircleIcon, CompassIcon, CalendarIcon, MapPinIcon, UsersIcon } from '@/src/components/ui/tab-icons';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+type IconRenderer = (props: { size?: number; color?: string; strokeWidth?: number }) => React.JSX.Element;
+
+const TabIcon = ({ Icon, focused }: { Icon: IconRenderer; focused: boolean }) => (
+  <View style={styles.iconContainer}>
+    <Icon
+      size={22}
+      color={focused ? colors.tomato : colors.cream + '40'}
+      strokeWidth={focused ? 2.5 : 1.5}
+    />
+    {focused && <View style={styles.activeDot} />}
+  </View>
+);
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { t } = useTranslation();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
+        headerShown: false,
+        tabBarStyle: styles.tabBar,
+        tabBarActiveTintColor: colors.tomato,
+        tabBarInactiveTintColor: colors.cream + '40',
+        tabBarLabelStyle: styles.tabLabel,
       }}>
       <Tabs.Screen
-        name="index"
+        name="ask"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'TIA',
+          tabBarIcon: ({ focused }) => <TabIcon Icon={MessageCircleIcon} focused={focused} />,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="index"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
+          title: t('tabs.home'),
+          tabBarIcon: ({ focused }) => <TabIcon Icon={CompassIcon} focused={focused} />,
         }}
+      />
+      <Tabs.Screen
+        name="events"
+        options={{
+          title: t('tabs.events'),
+          tabBarIcon: ({ focused }) => <TabIcon Icon={CalendarIcon} focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
+        name="map"
+        options={{
+          title: t('tabs.map'),
+          tabBarIcon: ({ focused }) => <TabIcon Icon={MapPinIcon} focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
+        name="locals"
+        options={{
+          title: t('tabs.locals') ?? 'Locals',
+          tabBarIcon: ({ focused }) => <TabIcon Icon={UsersIcon} focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
+        name="saved"
+        options={{ href: null }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabBar: {
+    backgroundColor: colors.ink,
+    borderTopWidth: borders.width,
+    borderTopColor: colors.ink,
+    height: Platform.OS === 'ios' ? 88 : 70,
+    paddingTop: 8,
+    paddingBottom: Platform.OS === 'ios' ? 24 : 8,
+  },
+  tabLabel: {
+    fontFamily: fontFamilies.label,
+    fontSize: 10,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  iconContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+    height: 28,
+  },
+  activeDot: {
+    position: 'absolute',
+    bottom: -4,
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
+    backgroundColor: colors.marigold,
+  },
+});

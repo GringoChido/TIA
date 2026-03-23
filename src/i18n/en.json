@@ -1,0 +1,128 @@
+{
+  "tabs": {
+    "home": "Home",
+    "events": "Events",
+    "map": "Map",
+    "ask": "Ask Tia",
+    "locals": "Locals",
+    "saved": "Saved"
+  },
+  "locals": {
+    "title": "LOCALS",
+    "subtitle": "SMA Community",
+    "rentals": "Rentals",
+    "forSale": "For Sale",
+    "pets": "Pets",
+    "services": "Services",
+    "jobs": "Jobs",
+    "community": "Community",
+    "longTerm": "Long-term",
+    "vacation": "Vacation",
+    "adopt": "Adopt",
+    "lostFound": "Lost & Found",
+    "vets": "Vets & Pet Care",
+    "petServices": "Pet Services",
+    "bulletin": "Bulletin Board",
+    "newcomers": "Newcomers",
+    "groups": "Groups & Clubs",
+    "localJobs": "Local Jobs",
+    "freelance": "Freelance",
+    "volunteer": "Volunteer",
+    "contact": "Contact",
+    "whatsapp": "WhatsApp",
+    "perMonth": "/mo",
+    "furnished": "Furnished",
+    "petFriendly": "Pet-friendly",
+    "pool": "Pool",
+    "verified": "Verified",
+    "bilingual": "Bilingual",
+    "citywide": "Citywide",
+    "ownerDirect": "Owner Direct",
+    "minToJardin": "min to Jardín",
+    "beds": "bd",
+    "baths": "ba",
+    "sqm": "m²",
+    "sqft": "sq ft",
+    "posted": "Posted",
+    "free": "FREE",
+    "wanted": "WANTED",
+    "forSaleTag": "FOR SALE",
+    "rides": "RIDES",
+    "general": "GENERAL"
+  },
+  "home": {
+    "eyebrow": "Your local guide",
+    "city": "SAN MIGUEL DE ALLENDE \u00b7 M\u00c9XICO",
+    "visitor": "Visitor",
+    "local": "Local",
+    "askPlaceholder": "Ask Tia anything...",
+    "askButton": "ASK",
+    "tonight": "TONIGHT",
+    "explore": "EXPLORE",
+    "tiasPicks": "TIA'S PICKS",
+    "localFaves": "LOCAL FAVORITES",
+    "seeAll": "See all"
+  },
+  "categories": {
+    "all": "All",
+    "eat": "Eat",
+    "drink": "Drink",
+    "do": "Do",
+    "stay": "Stay",
+    "events": "Events",
+    "free": "Free",
+    "music": "Music",
+    "food": "Food",
+    "art": "Art",
+    "markets": "Markets",
+    "festivals": "Festivals"
+  },
+  "ask": {
+    "eyebrow": "Ask",
+    "online": "Online",
+    "greeting": "Hola! I'm Tia \u2014 your insider guide to San Miguel. What are you looking for?",
+    "inputPlaceholder": "Ask me anything...",
+    "chips": {
+      "tacos": "Best tacos",
+      "weekend": "This weekend",
+      "dinner": "Romantic dinner",
+      "free": "Free things",
+      "mezcal": "Best mezcal",
+      "hidden": "Hidden gems"
+    }
+  },
+  "saved": {
+    "places": "Places",
+    "events": "Events",
+    "empty": "Nothing saved yet. Ask Tia where to start.",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "listing": {
+    "tiaSays": "TIA SAYS",
+    "hours": "Hours",
+    "address": "Address",
+    "website": "Website",
+    "phone": "Phone",
+    "viewDetails": "View Details",
+    "back": "Back"
+  },
+  "events": {
+    "noEvents": "No events on this date.",
+    "free": "FREE",
+    "upcoming": "UPCOMING"
+  },
+  "map": {
+    "title": "MAP"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong.",
+    "retry": "Retry"
+  },
+  "language": {
+    "en": "EN",
+    "es": "ES",
+    "ja": "JA"
+  }
+}

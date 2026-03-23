@@ -1,31 +1,28 @@
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
+import { colors } from '@/src/constants/colors';
+import { WordmarkHeader } from '@/src/components/home/wordmark-header';
+import { ModeToggle } from '@/src/components/home/mode-toggle';
+import { AskBar } from '@/src/components/home/ask-bar';
+import { TonightStrip } from '@/src/components/home/tonight-strip';
+import { ExploreChips } from '@/src/components/home/explore-chips';
+import { TiasPicks } from '@/src/components/home/tias-picks';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function TabOneScreen() {
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <ScrollView style={styles.container} bounces={false}>
+      <WordmarkHeader />
+      <ModeToggle />
+      <AskBar />
+      <TonightStrip />
+      <ExploreChips />
+      <TiasPicks />
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+    backgroundColor: colors.cream,
   },
 });

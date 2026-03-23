@@ -1,0 +1,99 @@
+{
+  "tabs": {
+    "home": "\u30db\u30fc\u30e0",
+    "events": "\u30a4\u30d9\u30f3\u30c8",
+    "map": "\u30de\u30c3\u30d7",
+    "ask": "\u30c6\u30a3\u30a2\u306b\u805e\u304f",
+    "locals": "\u30ed\u30fc\u30ab\u30eb",
+    "saved": "\u4fdd\u5b58\u6e08\u307f"
+  },
+  "locals": {
+    "title": "\u30ed\u30fc\u30ab\u30eb",
+    "subtitle": "SMA\u30b3\u30df\u30e5\u30cb\u30c6\u30a3",
+    "rentals": "\u8cc3\u8cb8",
+    "forSale": "\u8ca9\u58f2",
+    "pets": "\u30da\u30c3\u30c8",
+    "services": "\u30b5\u30fc\u30d3\u30b9",
+    "jobs": "\u4ed5\u4e8b",
+    "community": "\u30b3\u30df\u30e5\u30cb\u30c6\u30a3",
+    "contact": "\u9023\u7d61",
+    "whatsapp": "WhatsApp",
+    "perMonth": "/\u6708",
+    "furnished": "\u5bb6\u5177\u4ed8\u304d",
+    "verified": "\u8a8d\u8a3c\u6e08\u307f"
+  },
+  "home": {
+    "eyebrow": "\u3042\u306a\u305f\u306e\u30ed\u30fc\u30ab\u30eb\u30ac\u30a4\u30c9",
+    "city": "SAN MIGUEL DE ALLENDE \u00b7 M\u00c9XICO",
+    "visitor": "\u89b3\u5149\u5ba2",
+    "local": "\u5730\u5143",
+    "askPlaceholder": "\u30c6\u30a3\u30a2\u306b\u4f55\u3067\u3082\u805e\u3044\u3066...",
+    "askButton": "\u805e\u304f",
+    "tonight": "\u4eca\u591c",
+    "explore": "\u63a2\u691c",
+    "tiasPicks": "\u30c6\u30a3\u30a2\u306e\u304a\u3059\u3059\u3081",
+    "seeAll": "\u3059\u3079\u3066\u898b\u308b"
+  },
+  "categories": {
+    "all": "\u3059\u3079\u3066",
+    "eat": "\u98df\u3079\u308b",
+    "drink": "\u98f2\u3080",
+    "do": "\u3059\u308b",
+    "stay": "\u6cca\u307e\u308b",
+    "events": "\u30a4\u30d9\u30f3\u30c8",
+    "free": "\u7121\u6599",
+    "music": "\u97f3\u697d",
+    "food": "\u30d5\u30fc\u30c9",
+    "art": "\u30a2\u30fc\u30c8",
+    "markets": "\u30de\u30fc\u30b1\u30c3\u30c8",
+    "festivals": "\u30d5\u30a7\u30b9\u30c6\u30a3\u30d0\u30eb"
+  },
+  "ask": {
+    "eyebrow": "\u805e\u3044\u3066",
+    "online": "\u30aa\u30f3\u30e9\u30a4\u30f3",
+    "greeting": "\u3053\u3093\u306b\u3061\u306f\uff01\u30c6\u30a3\u30a2\u3067\u3059\u3002\u30b5\u30f3\u30df\u30b2\u30eb\u306e\u30ed\u30fc\u30ab\u30eb\u30ac\u30a4\u30c9\u3067\u3059\u3002\u4f55\u3092\u304a\u63a2\u3057\u3067\u3059\u304b\uff1f",
+    "inputPlaceholder": "\u4f55\u3067\u3082\u805e\u3044\u3066\u304f\u3060\u3055\u3044...",
+    "chips": {
+      "tacos": "\u6700\u9ad8\u306e\u30bf\u30b3\u30b9",
+      "weekend": "\u4eca\u9031\u672b",
+      "dinner": "\u30ed\u30de\u30f3\u30c1\u30c3\u30af\u30c7\u30a3\u30ca\u30fc",
+      "free": "\u7121\u6599\u306e\u3082\u306e",
+      "mezcal": "\u6700\u9ad8\u306e\u30e1\u30b9\u30ab\u30eb",
+      "hidden": "\u96a0\u308c\u305f\u5b9d\u77f3"
+    }
+  },
+  "saved": {
+    "places": "\u5834\u6240",
+    "events": "\u30a4\u30d9\u30f3\u30c8",
+    "empty": "\u307e\u3060\u4fdd\u5b58\u3057\u3066\u3044\u307e\u305b\u3093\u3002\u30c6\u30a3\u30a2\u306b\u805e\u3044\u3066\u307f\u307e\u3057\u3087\u3046\u3002",
+    "save": "\u4fdd\u5b58",
+    "saved": "\u4fdd\u5b58\u6e08\u307f"
+  },
+  "listing": {
+    "tiaSays": "\u30c6\u30a3\u30a2\u306e\u30b3\u30e1\u30f3\u30c8",
+    "hours": "\u55b6\u696d\u6642\u9593",
+    "address": "\u4f4f\u6240",
+    "website": "\u30a6\u30a7\u30d6\u30b5\u30a4\u30c8",
+    "phone": "\u96fb\u8a71",
+    "viewDetails": "\u8a73\u7d30\u3092\u898b\u308b",
+    "back": "\u623b\u308b"
+  },
+  "events": {
+    "noEvents": "\u3053\u306e\u65e5\u306e\u30a4\u30d9\u30f3\u30c8\u306f\u3042\u308a\u307e\u305b\u3093\u3002",
+    "free": "\u7121\u6599",
+    "upcoming": "\u4eca\u5f8c\u306e\u4e88\u5b9a"
+  },
+  "map": {
+    "title": "\u30de\u30c3\u30d7"
+  },
+  "common": {
+    "loading": "\u8aad\u307f\u8fbc\u307f\u4e2d...",
+    "error": "\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f\u3002",
+    "retry": "\u518d\u8a66\u884c"
+  },
+  "language": {
+    "en": "EN",
+    "es": "ES",
+    "ja": "JA"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "tabs": {
+    "home": "Inicio",
+    "events": "Eventos",
+    "map": "Mapa",
+    "ask": "Pregunta",
+    "locals": "Locales",
+    "saved": "Guardados"
+  },
+  "locals": {
+    "title": "LOCALES",
+    "subtitle": "Comunidad SMA",
+    "rentals": "Rentas",
+    "forSale": "En Venta",
+    "pets": "Mascotas",
+    "services": "Servicios",
+    "jobs": "Empleos",
+    "community": "Comunidad",
+    "longTerm": "Largo plazo",
+    "vacation": "Vacacional",
+    "adopt": "Adoptar",
+    "lostFound": "Perdidos",
+    "vets": "Veterinarios",
+    "petServices": "Servicios",
+    "bulletin": "Tablón",
+    "newcomers": "Nuevos",
+    "groups": "Grupos",
+    "localJobs": "Empleos locales",
+    "freelance": "Freelance",
+    "volunteer": "Voluntariado",
+    "contact": "Contacto",
+    "whatsapp": "WhatsApp",
+    "perMonth": "/mes",
+    "furnished": "Amueblado",
+    "petFriendly": "Mascotas OK",
+    "pool": "Alberca",
+    "verified": "Verificado",
+    "bilingual": "Bilingüe",
+    "citywide": "Toda la ciudad",
+    "ownerDirect": "Dueño directo",
+    "minToJardin": "min al Jardín",
+    "beds": "rec",
+    "baths": "baños",
+    "sqm": "m²",
+    "sqft": "sq ft",
+    "posted": "Publicado",
+    "free": "GRATIS",
+    "wanted": "BUSCO",
+    "forSaleTag": "EN VENTA",
+    "rides": "AVENTÓN",
+    "general": "GENERAL"
+  },
+  "home": {
+    "eyebrow": "Tu gu\u00eda local",
+    "city": "SAN MIGUEL DE ALLENDE \u00b7 M\u00c9XICO",
+    "visitor": "Visitante",
+    "local": "Local",
+    "askPlaceholder": "Preg\u00fantale a Tia...",
+    "askButton": "PREGUNTAR",
+    "tonight": "ESTA NOCHE",
+    "explore": "EXPLORAR",
+    "tiasPicks": "FAVORITOS DE TIA",
+    "localFaves": "FAVORITOS LOCALES",
+    "seeAll": "Ver todo"
+  },
+  "categories": {
+    "all": "Todo",
+    "eat": "Comer",
+    "drink": "Beber",
+    "do": "Hacer",
+    "stay": "Hospedaje",
+    "events": "Eventos",
+    "free": "Gratis",
+    "music": "M\u00fasica",
+    "food": "Comida",
+    "art": "Arte",
+    "markets": "Mercados",
+    "festivals": "Festivales"
+  },
+  "ask": {
+    "eyebrow": "Preg\u00fantale a",
+    "online": "En l\u00ednea",
+    "greeting": "\u00a1Hola! Soy Tia \u2014 tu gu\u00eda local en San Miguel. \u00bfQu\u00e9 necesitas?",
+    "inputPlaceholder": "Preg\u00fantame lo que quieras...",
+    "chips": {
+      "tacos": "Mejores tacos",
+      "weekend": "Este fin de semana",
+      "dinner": "Cena rom\u00e1ntica",
+      "free": "Cosas gratis",
+      "mezcal": "Mejor mezcal",
+      "hidden": "Joyas escondidas"
+    }
+  },
+  "saved": {
+    "places": "Lugares",
+    "events": "Eventos",
+    "empty": "Nada guardado a\u00fan. Preg\u00fantale a Tia por d\u00f3nde empezar.",
+    "save": "Guardar",
+    "saved": "Guardado"
+  },
+  "listing": {
+    "tiaSays": "TIA DICE",
+    "hours": "Horario",
+    "address": "Direcci\u00f3n",
+    "website": "Sitio web",
+    "phone": "Tel\u00e9fono",
+    "viewDetails": "Ver detalles",
+    "back": "Volver"
+  },
+  "events": {
+    "noEvents": "No hay eventos en esta fecha.",
+    "free": "GRATIS",
+    "upcoming": "PR\u00d3XIMOS"
+  },
+  "map": {
+    "title": "MAPA"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo sali\u00f3 mal.",
+    "retry": "Reintentar"
+  },
+  "language": {
+    "en": "EN",
+    "es": "ES",
+    "ja": "JA"
+  }
+}
