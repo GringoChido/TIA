@@ -1,7 +1,19 @@
 import { useEffect } from 'react';
 import { useFonts, BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue';
-import { BarlowCondensed_700Bold, BarlowCondensed_900Black } from '@expo-google-fonts/barlow-condensed';
-import { Barlow_400Regular } from '@expo-google-fonts/barlow';
+import {
+  NotoSerif_400Regular,
+  NotoSerif_400Regular_Italic,
+  NotoSerif_700Bold,
+  NotoSerif_700Bold_Italic,
+  NotoSerif_900Black,
+  NotoSerif_900Black_Italic,
+} from '@expo-google-fonts/noto-serif';
+import {
+  Epilogue_400Regular,
+  Epilogue_400Regular_Italic,
+  Epilogue_700Bold,
+  Epilogue_900Black,
+} from '@expo-google-fonts/epilogue';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -24,9 +36,16 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     BebasNeue_400Regular,
-    BarlowCondensed_700Bold,
-    BarlowCondensed_900Black,
-    Barlow_400Regular,
+    NotoSerif_400Regular,
+    NotoSerif_400Regular_Italic,
+    NotoSerif_700Bold,
+    NotoSerif_700Bold_Italic,
+    NotoSerif_900Black,
+    NotoSerif_900Black_Italic,
+    Epilogue_400Regular,
+    Epilogue_400Regular_Italic,
+    Epilogue_700Bold,
+    Epilogue_900Black,
   });
 
   useEffect(() => {
@@ -65,6 +84,13 @@ export default function RootLayout() {
               contentStyle: { backgroundColor: colors.cream },
             }}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen
+              name="onboarding"
+              options={{
+                headerShown: false,
+                animation: 'fade',
+              }}
+            />
             <Stack.Screen
               name="listing/[id]"
               options={{

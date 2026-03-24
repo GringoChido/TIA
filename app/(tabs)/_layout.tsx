@@ -12,7 +12,7 @@ const TabIcon = ({ Icon, focused }: { Icon: IconRenderer; focused: boolean }) =>
   <View style={styles.iconContainer}>
     <Icon
       size={22}
-      color={focused ? colors.tomato : colors.cream + '40'}
+      color={focused ? colors.tomato : colors.cream + '33'}
       strokeWidth={focused ? 2.5 : 1.5}
     />
     {focused && <View style={styles.activeDot} />}
@@ -27,8 +27,8 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: colors.tomato,
-        tabBarInactiveTintColor: colors.cream + '40',
+        tabBarActiveTintColor: colors.marigold,
+        tabBarInactiveTintColor: colors.cream + '33',
         tabBarLabelStyle: styles.tabLabel,
       }}>
       <Tabs.Screen
@@ -76,8 +76,8 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: colors.ink,
-    borderTopWidth: borders.width,
+    backgroundColor: colors.night,
+    borderTopWidth: 4,
     borderTopColor: colors.ink,
     height: Platform.OS === 'ios' ? 88 : 70,
     paddingTop: 8,
@@ -85,9 +85,9 @@ const styles = StyleSheet.create({
   },
   tabLabel: {
     fontFamily: fontFamilies.label,
-    fontSize: 10,
+    fontSize: 9,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 1,
   },
   iconContainer: {
     alignItems: 'center',

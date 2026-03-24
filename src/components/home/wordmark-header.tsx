@@ -5,9 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BookmarkIcon } from '@/src/components/ui/tab-icons';
 import { colors } from '@/src/constants/colors';
 import { spacing } from '@/src/constants/spacing';
-import { borders } from '@/src/constants/borders';
 import { TiaText } from '@/src/components/ui/tia-text';
-import { TiaPhoto } from '@/src/components/ui/tia-photo';
 import type { Language } from '@/src/types/user';
 
 const languages: Language[] = ['en', 'es', 'ja'];
@@ -18,65 +16,32 @@ export const WordmarkHeader = () => {
   const { t, i18n } = useTranslation();
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + spacing[12] }]}>
-      {/* PHOTO SLOT: hero-bg — SMA rooftops + Parroquia at golden hour */}
-      <TiaPhoto
-        slot="hero-bg"
-        src="https://picsum.photos/1400/400"
-        width="100%"
-        height={400}
-        overlay={colors.marigold}
-        overlayOpacity={0.8}
-        alt="San Miguel de Allende rooftops at golden hour"
-        fill
-      />
-      <View style={styles.contentOverlay}>
-        <View style={styles.topRow}>
-          <TiaText variant="label" size="xs" color={colors.ink} uppercase style={styles.eyebrow}>
-            {t('home.eyebrow')}
+    <View style={[styles.container, { paddingTop: insets.top }]}>
+      <View style={styles.inner}>
+        <View style={styles.leftRow}>
+          <TiaText variant="wordmark" size="3xl" color={colors.ink} style={styles.wordmark}>
+            TIA.
           </TiaText>
-          <View style={styles.topActions}>
-            <Pressable onPress={() => router.push('/(tabs)/saved')} style={styles.savedBtn}>
-              <BookmarkIcon size={18} color={colors.ink} strokeWidth={2} />
+        </View>
+        <View style={styles.rightRow}>
+          {languages.map((lang, i) => (
+            <Pressable
+              key={lang}
+              onPress={() => i18n.changeLanguage(lang)}>
+              <TiaText
+                variant="label"
+                size="xs"
+                color={i18n.language === lang ? colors.ink : colors.ink + '40'}
+                uppercase>
+                {t(`language.${lang}`)}
+                {i < languages.length - 1 ? ' · ' : ''}
+              </TiaText>
             </Pressable>
-            {languages.map((lang) => (
-              <Pressable
-                key={lang}
-                onPress={() => i18n.changeLanguage(lang)}
-                style={[
-                  styles.langButton,
-                  i18n.language === lang && styles.langButtonActive,
-                ]}>
-                <TiaText
-                  variant="label"
-                  size="xs"
-                  color={i18n.language === lang ? colors.cream : colors.ink}
-                  uppercase>
-                  {t(`language.${lang}`)}
-                </TiaText>
-              </Pressable>
-            ))}
-          </View>
+          ))}
+          <Pressable onPress={() => router.push('/(tabs)/saved')} style={styles.savedBtn}>
+            <BookmarkIcon size={18} color={colors.ink} strokeWidth={2} />
+          </Pressable>
         </View>
-
-        <View style={styles.wordmark}>
-          <TiaText
-            variant="display"
-            color={colors.tomato}
-            style={styles.wordmarkText}>
-            TIA
-          </TiaText>
-          <TiaText
-            variant="display"
-            color={colors.tomato}
-            style={styles.wordmarkText}>
-            .
-          </TiaText>
-        </View>
-
-        <TiaText variant="label" size="xs" color="rgba(26,16,8,0.45)" uppercase style={styles.city}>
-          {t('home.city')}
-        </TiaText>
       </View>
     </View>
   );
@@ -84,49 +49,31 @@ export const WordmarkHeader = () => {
 
 const styles = StyleSheet.create({
   container: {
-    position: 'relative',
-    overflow: 'hidden',
+    backgroundColor: colors.cream,
+    borderBottomWidth: 4,
+    borderBottomColor: colors.ink,
   },
-  contentOverlay: {
-    paddingHorizontal: spacing[20],
-    paddingBottom: spacing[20],
-  },
-  topRow: {
+  inner: {
+    height: 64,
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    paddingHorizontal: spacing[20],
   },
-  eyebrow: {
-    letterSpacing: 2,
-  },
-  topActions: {
+  leftRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing[8],
+  },
+  wordmark: {
+    letterSpacing: -1,
+  },
+  rightRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing[4],
   },
   savedBtn: {
     padding: spacing[4],
-  },
-  langButton: {
-    paddingVertical: spacing[4],
-    paddingHorizontal: spacing[8],
-    borderRadius: borders.radius.sm,
-  },
-  langButtonActive: {
-    backgroundColor: colors.ink,
-  },
-  wordmark: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginTop: spacing[4],
-  },
-  wordmarkText: {
-    fontSize: 96,
-    lineHeight: 96 * 0.82,
-    letterSpacing: -2,
-  },
-  city: {
-    letterSpacing: 1.5,
-    marginTop: spacing[8],
+    marginLeft: spacing[8],
   },
 });

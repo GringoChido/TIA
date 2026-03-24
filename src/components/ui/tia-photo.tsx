@@ -1,4 +1,5 @@
-import { View, Image, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Image } from 'expo-image';
 import { borders } from '@/src/constants/borders';
 
 type TiaPhotoProps = {
@@ -12,6 +13,7 @@ type TiaPhotoProps = {
   borderRadius?: number;
   borderWidth?: number;
   fill?: boolean;
+  risograph?: boolean;
 };
 
 export const TiaPhoto = ({
@@ -25,42 +27,60 @@ export const TiaPhoto = ({
   borderRadius = 0,
   borderWidth,
   fill = false,
-}: TiaPhotoProps) => (
-  <View
-    style={[
-      styles.container,
-      {
-        width: width === '100%' ? '100%' : width,
-        height,
-        borderRadius,
-        borderWidth: borderWidth ?? 0,
-        borderColor: borderWidth ? borders.color : 'transparent',
-      },
-      fill && styles.fill,
-    ]}
-    // @ts-expect-error — data attribute for web CMS slot identification
-    dataSet={{ photoSlot: slot }}
-    accessibilityLabel={alt}>
-    <Image
-      source={{ uri: src }}
-      style={[styles.image, { borderRadius }]}
-      resizeMode="cover"
-      accessibilityLabel={alt}
-    />
-    {overlay && (
-      <View
-        style={[
-          styles.overlay,
-          {
-            backgroundColor: overlay,
-            opacity: overlayOpacity,
-            borderRadius,
-          },
-        ]}
+  risograph = false,
+}: TiaPhotoProps) => {
+  const effectiveOverlayOpacity = risograph ? 0.55 : overlayOpacity;
+
+  return (
+    <View
+      style={[
+        styles.container,
+        {
+          width: width === '100%' ? '100%' : width,
+          height,
+          borderRadius,
+          borderWidth: borderWidth ?? 0,
+          borderColor: borderWidth ? borders.color : 'transparent',
+        },
+        fill && styles.fill,
+      ]}
+      // @ts-expect-error — data attribute for web CMS slot identification
+      dataSet={{ photoSlot: slot }}
+      accessibilityLabel={alt}>
+      <Image
+        source={{ uri: src }}
+        style={[styles.image, { borderRadius }]}
+        contentFit="cover"
+        transition={300}
+        accessibilityLabel={alt}
       />
-    )}
-  </View>
-);
+      {risograph && (
+        <View
+          style={[
+            styles.overlay,
+            {
+              backgroundColor: '#000000',
+              opacity: 0.35,
+              borderRadius,
+            },
+          ]}
+        />
+      )}
+      {overlay && (
+        <View
+          style={[
+            styles.overlay,
+            {
+              backgroundColor: overlay,
+              opacity: effectiveOverlayOpacity,
+              borderRadius,
+            },
+          ]}
+        />
+      )}
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {

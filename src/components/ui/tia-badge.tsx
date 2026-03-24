@@ -16,7 +16,7 @@ export const TiaBadge = ({
   textColor = colors.ink,
 }: TiaBadgeProps) => (
   <View style={[styles.badge, { backgroundColor: color }]}>
-    <TiaText variant="label" size="xs" color={textColor} uppercase>
+    <TiaText variant="labelHeavy" size="xs" color={textColor} uppercase>
       {label}
     </TiaText>
   </View>
@@ -26,7 +26,6 @@ const styles = StyleSheet.create({
   badge: {
     paddingVertical: spacing[2],
     paddingHorizontal: spacing[8],
-    borderRadius: borders.radius.sm,
     borderWidth: borders.width,
     borderColor: borders.color,
     alignSelf: 'flex-start',

@@ -27,9 +27,9 @@ export const ModeToggle = () => {
             mode === option.key && styles.optionActive,
           ]}>
           <TiaText
-            variant="label"
+            variant="labelHeavy"
             size="sm"
-            color={mode === option.key ? colors.cream : colors.ink + '4D'}
+            color={mode === option.key ? colors.cream : colors.ink + '50'}
             uppercase>
             {option.label}
           </TiaText>
@@ -42,22 +42,18 @@ export const ModeToggle = () => {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: colors.marigold,
-    paddingHorizontal: spacing[20],
-    paddingBottom: spacing[16],
-    gap: spacing[8],
+    gap: 0,
+    marginBottom: spacing[16],
   },
   option: {
     flex: 1,
     paddingVertical: spacing[12],
     alignItems: 'center',
     borderWidth: borders.width,
-    borderColor: colors.ink + '30',
-    borderRadius: borders.radius.md,
+    borderColor: colors.ink,
     backgroundColor: 'transparent',
   },
   optionActive: {
     backgroundColor: colors.ink,
-    borderColor: colors.ink,
   },
 });

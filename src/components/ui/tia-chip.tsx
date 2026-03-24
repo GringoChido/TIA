@@ -3,6 +3,7 @@ import { colors } from '@/src/constants/colors';
 import { borders } from '@/src/constants/borders';
 import { spacing } from '@/src/constants/spacing';
 import { TiaText } from './tia-text';
+import { TiaShadow } from './tia-shadow';
 
 type TiaChipProps = {
   label: string;
@@ -16,34 +17,34 @@ export const TiaChip = ({
   label,
   active = false,
   onPress,
-  activeColor = colors.cobalt,
+  activeColor = colors.tomato,
   style,
 }: TiaChipProps) => (
-  <Pressable
-    onPress={onPress}
-    style={({ pressed }) => [
-      styles.chip,
-      {
-        backgroundColor: active ? activeColor : colors.cream,
-        opacity: pressed ? 0.85 : 1,
-      },
-      style,
-    ]}>
-    <TiaText
-      variant="label"
-      size="sm"
-      color={active ? colors.cream : colors.ink}
-      uppercase>
-      {label}
-    </TiaText>
-  </Pressable>
+  <TiaShadow variant="standard" style={style}>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.chip,
+        {
+          backgroundColor: active ? activeColor : colors.cream,
+          opacity: pressed ? 0.9 : 1,
+        },
+      ]}>
+      <TiaText
+        variant="labelHeavy"
+        size="xs"
+        color={active ? colors.cream : colors.ink}
+        uppercase>
+        {label}
+      </TiaText>
+    </Pressable>
+  </TiaShadow>
 );
 
 const styles = StyleSheet.create({
   chip: {
     borderWidth: borders.width,
     borderColor: borders.color,
-    borderRadius: borders.radius.md,
     paddingVertical: spacing[8],
     paddingHorizontal: spacing[16],
   },

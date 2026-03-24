@@ -11,6 +11,7 @@ import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaChip } from '@/src/components/ui/tia-chip';
 import { TiaBadge } from '@/src/components/ui/tia-badge';
 import { TiaPhoto } from '@/src/components/ui/tia-photo';
+import { TiaShadow } from '@/src/components/ui/tia-shadow';
 import { useSupabaseEvents } from '@/src/hooks/use-supabase-events';
 import type { TiaEvent, EventCategory } from '@/src/types/event';
 
@@ -52,7 +53,7 @@ export default function EventsScreen() {
       marks[selectedDate] = {
         ...marks[selectedDate],
         selected: true,
-        selectedColor: colors.cobalt,
+        selectedColor: colors.tomato,
         marked: marks[selectedDate]?.marked ?? false,
         dotColor: marks[selectedDate]?.dotColor ?? colors.marigold,
       };
@@ -65,33 +66,29 @@ export default function EventsScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <TiaText variant="display" size="3xl" style={styles.title}>
+      <TiaText variant="displayHeavy" size="4xl" style={styles.title}>
         {t('tabs.events')}
       </TiaText>
 
-      {/* PHOTO SLOT: events-featured-banner
-         Real photo: the most visually dramatic SMA event photo
-         available. Ideal: Semana Santa candlelit procession,
-         Día de Muertos catrina parade, or Desfile de los Locos.
-         This is the first thing people see on Events screen —
-         it needs to make them want to go outside immediately. */}
       {featuredEvent && (
         <View style={styles.featuredBanner}>
           <TiaPhoto
             slot="events-featured-banner"
-            src="https://picsum.photos/1400/200"
+            src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=1200&q=85&auto=format"
             width="100%"
-            height={200}
+            height={220}
             overlay={colors.tomato}
-            overlayOpacity={0.65}
+            overlayOpacity={0.55}
+            risograph
             alt="Featured event dramatic photo"
             fill
           />
           <View style={styles.featuredContent}>
-            <TiaText variant="display" size="3xl" color={colors.cream}>
+            <TiaBadge label={featuredEvent.category} color={colors.cobalt} textColor={colors.cream} />
+            <TiaText variant="displayItalic" size="3xl" color={colors.cream}>
               {getEventName(featuredEvent)}
             </TiaText>
-            <TiaText variant="body" size="md" color={colors.cream}>
+            <TiaText variant="body" size="md" color={colors.cream + 'B3'}>
               {featuredEvent.date} · {featuredEvent.time} · {featuredEvent.locationName}
             </TiaText>
             {featuredEvent.isFree && (
@@ -108,10 +105,10 @@ export default function EventsScreen() {
           backgroundColor: colors.cream,
           calendarBackground: colors.cream,
           todayTextColor: colors.tomato,
-          selectedDayBackgroundColor: colors.cobalt,
+          selectedDayBackgroundColor: colors.tomato,
           selectedDayTextColor: colors.cream,
           dotColor: colors.marigold,
-          arrowColor: colors.ink,
+          arrowColor: colors.tomato,
           monthTextColor: colors.ink,
           textDayFontFamily: fontFamilies.body,
           textMonthFontFamily: fontFamilies.display,
@@ -137,44 +134,45 @@ export default function EventsScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         ListEmptyComponent={
-          <TiaText variant="body" color={colors.ink} style={styles.empty}>
+          <TiaText variant="bodyItalic" color={colors.dust} style={styles.empty}>
             {t('events.noEvents')}
           </TiaText>
         }
         renderItem={({ item }) => (
-          <View style={styles.eventRow}>
-            <View style={styles.dateBlock}>
-              <TiaText variant="display" size="4xl" color={colors.cobalt}>
-                {new Date(item.date + 'T12:00:00').getDate()}
-              </TiaText>
-              <TiaText variant="label" size="xs" color={colors.cobalt} uppercase>
-                {new Date(item.date + 'T12:00:00').toLocaleDateString('en', { month: 'short' })}
-              </TiaText>
+          <TiaShadow variant="standard" style={styles.eventRowWrapper}>
+            <View style={styles.eventRow}>
+              <View style={styles.dateBlock}>
+                <TiaText variant="wordmark" size="5xl" color={colors.tomato} style={styles.dateNumber}>
+                  {new Date(item.date + 'T12:00:00').getDate()}
+                </TiaText>
+                <TiaText variant="labelHeavy" size="xs" color={colors.ink} uppercase>
+                  {new Date(item.date + 'T12:00:00').toLocaleDateString('en', { month: 'short' })}
+                </TiaText>
+              </View>
+              <View style={styles.eventInfo}>
+                <TiaBadge label={item.category} />
+                <TiaText variant="display" size="lg" numberOfLines={2}>
+                  {getEventName(item)}
+                </TiaText>
+                <TiaText variant="body" size="sm" color={colors.dust}>
+                  {item.time} · {item.locationName}
+                </TiaText>
+                {item.isFree && (
+                  <TiaBadge label={t('events.free')} color={colors.marigold} />
+                )}
+              </View>
+              <TiaPhoto
+                slot={`event-thumb-${item.id}`}
+                src={`https://images.unsplash.com/photo-1518638150340-f706e86654de?w=128&q=80&auto=format&random=${item.id}`}
+                width={64}
+                height={64}
+                alt={`${item.category} event thumbnail`}
+                borderWidth={2}
+                risograph
+                overlay={colors.cobalt}
+              />
             </View>
-            <View style={styles.eventInfo}>
-              <TiaBadge label={item.category} />
-              <TiaText variant="label" size="lg" numberOfLines={2}>
-                {getEventName(item)}
-              </TiaText>
-              <TiaText variant="body" size="sm" color={colors.ink} style={styles.eventMeta}>
-                {item.time} · {item.locationName}
-              </TiaText>
-              {item.isFree && (
-                <TiaBadge label={t('events.free')} color={colors.marigold} />
-              )}
-            </View>
-            {/* PHOTO SLOT: event-thumb-[id]
-               Match photo type to event category */}
-            <TiaPhoto
-              slot={`event-thumb-${item.id}`}
-              src={`https://picsum.photos/64/64?random=${item.id}`}
-              width={64}
-              height={64}
-              alt={`${item.category} event thumbnail`}
-              borderRadius={4}
-              borderWidth={2}
-            />
-          </View>
+          </TiaShadow>
         )}
       />
     </View>
@@ -192,7 +190,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing[8],
   },
   featuredBanner: {
-    height: 200,
+    height: 220,
     position: 'relative',
     justifyContent: 'flex-end',
     overflow: 'hidden',
@@ -215,29 +213,33 @@ const styles = StyleSheet.create({
   list: {
     paddingHorizontal: spacing[20],
     paddingBottom: spacing[32],
+    gap: spacing[16],
+  },
+  eventRowWrapper: {
+    marginBottom: spacing[4],
   },
   eventRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing[16],
-    paddingVertical: spacing[12],
-    borderBottomWidth: 1,
-    borderBottomColor: colors.ink + '15',
+    padding: spacing[12],
+    borderWidth: borders.width,
+    borderColor: colors.ink,
+    backgroundColor: colors.cream,
   },
   dateBlock: {
     width: 56,
     alignItems: 'center',
   },
+  dateNumber: {
+    lineHeight: 40,
+  },
   eventInfo: {
     flex: 1,
     gap: spacing[4],
   },
-  eventMeta: {
-    opacity: 0.6,
-  },
   empty: {
     textAlign: 'center',
     marginTop: spacing[32],
-    opacity: 0.5,
   },
 });

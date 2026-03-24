@@ -1,8 +1,12 @@
 export const fontFamilies = {
-  display: 'BebasNeue_400Regular',
-  label: 'BarlowCondensed_700Bold',
-  labelHeavy: 'BarlowCondensed_900Black',
-  body: 'Barlow_400Regular',
+  display: 'NotoSerif_700Bold',
+  displayHeavy: 'NotoSerif_900Black',
+  displayItalic: 'NotoSerif_900Black_Italic',
+  label: 'Epilogue_700Bold',
+  labelHeavy: 'Epilogue_900Black',
+  body: 'Epilogue_400Regular',
+  bodyItalic: 'Epilogue_400Regular_Italic',
+  wordmark: 'BebasNeue_400Regular',
 } as const;
 
 export const fontSizes = {
@@ -20,4 +24,4 @@ export const fontSizes = {
   '8xl': 84,
 } as const;
 
-export type FontVariant = 'display' | 'label' | 'labelHeavy' | 'body';
+export type FontVariant = keyof typeof fontFamilies;

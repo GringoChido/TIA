@@ -8,6 +8,8 @@ import { spacing } from '@/src/constants/spacing';
 import { fontFamilies } from '@/src/constants/typography';
 import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaChip } from '@/src/components/ui/tia-chip';
+import { TiaShadow } from '@/src/components/ui/tia-shadow';
+import { TiaPhoto } from '@/src/components/ui/tia-photo';
 import type { ChatMessage } from '@/src/types/chat';
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL;
@@ -46,7 +48,6 @@ export default function AskTiaScreen() {
 
     try {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        // Demo mode: simulate response when no Supabase configured
         const demoResponse: ChatMessage = {
           id: `assistant-${Date.now()}`,
           role: 'assistant',
@@ -105,22 +106,30 @@ export default function AskTiaScreen() {
       keyboardVerticalOffset={0}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + spacing[8] }]}>
-        <TiaText variant="label" size="xs" color={colors.ink} uppercase style={styles.eyebrow}>
-          {t('ask.eyebrow')}
-        </TiaText>
-        <View style={styles.wordmark}>
-          <TiaText variant="display" size="6xl" color={colors.tomato}>
-            TIA
+        <TiaPhoto
+          slot="ask-header-bg"
+          src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1200&q=80&auto=format"
+          width="100%"
+          height={200}
+          overlay={colors.marigold}
+          overlayOpacity={0.7}
+          risograph
+          alt="SMA street"
+          fill
+        />
+        <View style={styles.headerContent}>
+          <TiaText variant="label" size="xs" color={colors.ink} uppercase style={styles.eyebrow}>
+            {t('ask.eyebrow')}
           </TiaText>
-          <TiaText variant="display" size="6xl" color={colors.cobalt}>
-            .
+          <TiaText variant="wordmark" color={colors.tomato} style={styles.wordmark}>
+            TIA.
           </TiaText>
-        </View>
-        <View style={styles.onlineIndicator}>
-          <View style={styles.greenDot} />
-          <TiaText variant="body" size="xs" color={colors.ink}>
-            {t('ask.online')}
-          </TiaText>
+          <View style={styles.onlineIndicator}>
+            <View style={styles.greenDot} />
+            <TiaText variant="bodyItalic" size="xs" color={colors.ink + '99'}>
+              Siempre aquí · Always here · いつもここ
+            </TiaText>
+          </View>
         </View>
       </View>
 
@@ -139,33 +148,47 @@ export default function AskTiaScreen() {
                   key={key}
                   label={t(`ask.chips.${key}`)}
                   onPress={() => sendMessage(t(`ask.chips.${key}`))}
-                  activeColor={colors.tomato}
+                  activeColor={colors.cobalt}
                 />
               ))}
             </View>
           ) : null
         }
         renderItem={({ item }) => (
-          <View
-            style={[
-              styles.messageBubble,
-              item.role === 'user' ? styles.userBubble : styles.tiaBubble,
-            ]}>
-            <TiaText
-              variant="body"
-              size="md"
-              color={item.role === 'user' ? colors.cream : colors.ink}>
-              {item.content}
-            </TiaText>
+          <View style={item.role === 'user' ? styles.userBubbleRow : styles.tiaBubbleRow}>
+            {item.role === 'assistant' && (
+              <View style={styles.tiaAvatar}>
+                <TiaText variant="wordmark" size="md" color={colors.ink}>T</TiaText>
+              </View>
+            )}
+            <TiaShadow
+              variant="standard"
+              color={item.role === 'user' ? colors.cobalt : colors.ink}
+              style={styles.bubbleShadow}>
+              <View style={item.role === 'user' ? styles.userBubble : styles.tiaBubble}>
+                <TiaText
+                  variant="body"
+                  size="md"
+                  color={item.role === 'user' ? colors.cream : colors.ink}
+                  style={styles.bubbleText}>
+                  {item.content}
+                </TiaText>
+              </View>
+            </TiaShadow>
           </View>
         )}
       />
 
       {isLoading && (
-        <View style={[styles.messageBubble, styles.tiaBubble, styles.loadingBubble]}>
-          <TiaText variant="body" size="md" color={colors.ink}>
-            ...
-          </TiaText>
+        <View style={styles.tiaBubbleRow}>
+          <View style={styles.tiaAvatar}>
+            <TiaText variant="wordmark" size="md" color={colors.ink}>T</TiaText>
+          </View>
+          <View style={styles.tiaBubble}>
+            <TiaText variant="body" size="md" color={colors.ink}>
+              ...
+            </TiaText>
+          </View>
         </View>
       )}
 
@@ -181,14 +204,16 @@ export default function AskTiaScreen() {
           maxLength={500}
           onSubmitEditing={() => sendMessage(inputText)}
         />
-        <Pressable
-          style={[styles.sendButton, { opacity: inputText.trim() ? 1 : 0.4 }]}
-          onPress={() => sendMessage(inputText)}
-          disabled={!inputText.trim() || isLoading}>
-          <TiaText variant="display" size="lg" color={colors.cream}>
-            →
-          </TiaText>
-        </Pressable>
+        <TiaShadow variant="standard">
+          <Pressable
+            style={[styles.sendButton, { opacity: inputText.trim() ? 1 : 0.4 }]}
+            onPress={() => sendMessage(inputText)}
+            disabled={!inputText.trim() || isLoading}>
+            <TiaText variant="labelHeavy" size="lg" color={colors.cream}>
+              →
+            </TiaText>
+          </Pressable>
+        </TiaShadow>
       </View>
     </KeyboardAvoidingView>
   );
@@ -217,7 +242,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.cream,
   },
   header: {
-    backgroundColor: colors.marigold,
+    position: 'relative',
+    overflow: 'hidden',
+    minHeight: 180,
+  },
+  headerContent: {
     paddingHorizontal: spacing[20],
     paddingBottom: spacing[12],
   },
@@ -225,8 +254,9 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
   },
   wordmark: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
+    fontSize: 80,
+    lineHeight: 80,
+    letterSpacing: -2,
   },
   onlineIndicator: {
     flexDirection: 'row',
@@ -238,7 +268,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#22C55E',
+    backgroundColor: colors.sage,
   },
   messageList: {
     padding: spacing[16],
@@ -251,25 +281,45 @@ const styles = StyleSheet.create({
     gap: spacing[8],
     marginBottom: spacing[16],
   },
-  messageBubble: {
-    padding: spacing[12],
-    borderWidth: borders.width,
-    borderRadius: borders.radius.md,
+  tiaBubbleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing[8],
+    alignSelf: 'flex-start',
+    maxWidth: '85%',
+    paddingHorizontal: spacing[16],
+  },
+  userBubbleRow: {
+    alignSelf: 'flex-end',
     maxWidth: '85%',
   },
-  userBubble: {
-    backgroundColor: colors.cobalt,
-    borderColor: colors.cobalt,
-    alignSelf: 'flex-end',
+  tiaAvatar: {
+    width: 28,
+    height: 28,
+    backgroundColor: colors.marigold,
+    borderWidth: borders.width,
+    borderColor: colors.ink,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: spacing[4],
+  },
+  bubbleShadow: {
+    flex: 1,
   },
   tiaBubble: {
     backgroundColor: colors.cream,
-    borderColor: borders.color,
-    alignSelf: 'flex-start',
+    borderWidth: borders.width,
+    borderColor: colors.ink,
+    padding: spacing[12],
   },
-  loadingBubble: {
-    marginHorizontal: spacing[16],
-    marginBottom: spacing[8],
+  userBubble: {
+    backgroundColor: colors.cobalt,
+    borderWidth: borders.width,
+    borderColor: colors.ink,
+    padding: spacing[12],
+  },
+  bubbleText: {
+    lineHeight: 24,
   },
   inputContainer: {
     flexDirection: 'row',
@@ -277,15 +327,14 @@ const styles = StyleSheet.create({
     gap: spacing[8],
     paddingHorizontal: spacing[16],
     paddingTop: spacing[8],
-    borderTopWidth: borders.width,
-    borderTopColor: borders.color,
+    borderTopWidth: 4,
+    borderTopColor: colors.ink,
     backgroundColor: colors.cream,
   },
   input: {
     flex: 1,
     borderWidth: borders.width,
     borderColor: borders.color,
-    borderRadius: borders.radius.md,
     paddingHorizontal: spacing[12],
     paddingVertical: spacing[12],
     fontFamily: fontFamilies.body,
@@ -293,6 +342,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
     maxHeight: 100,
     backgroundColor: colors.white,
+    fontStyle: 'italic',
   },
   sendButton: {
     width: 44,
@@ -300,7 +350,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tomato,
     borderWidth: borders.width,
     borderColor: borders.color,
-    borderRadius: borders.radius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },

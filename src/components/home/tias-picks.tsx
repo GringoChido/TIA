@@ -1,4 +1,4 @@
-import { View, FlatList, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, FlatList, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '@/src/context/app-context';
 import { colors } from '@/src/constants/colors';
@@ -7,12 +7,10 @@ import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaCard } from '@/src/components/ui/tia-card';
 import { useSupabasePlaces } from '@/src/hooks/use-supabase-places';
 
-const colorBlocks = [colors.cobalt, colors.marigold, colors.tomato];
+const colorBlocks = [colors.cobalt, colors.tomato, colors.sage, colors.marigold, colors.dusk];
 const params = { tiaApproved: true };
 
-// Visitor: highlight attractions, top restaurants, must-see spots
 const visitorCategories = ['do', 'eat', 'stay', 'drink'];
-// Local: prioritize bars, cheap eats, services, hidden spots
 const localCategories = ['drink', 'eat', 'do'];
 
 export const TiasPicks = () => {
@@ -34,11 +32,11 @@ export const TiasPicks = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TiaText variant="display" size="4xl">
+        <TiaText variant="displayHeavy" size="3xl" color={colors.ink}>
           {sectionTitle}
         </TiaText>
-        <TiaText variant="label" size="sm" color={colors.cobalt} uppercase>
-          {t('home.seeAll')}
+        <TiaText variant="labelHeavy" size="xs" color={colors.tomato} uppercase>
+          {t('home.seeAll')} →
         </TiaText>
       </View>
       {loading ? (
@@ -76,21 +74,22 @@ export const TiasPicks = () => {
 const styles = StyleSheet.create({
   container: {
     paddingTop: spacing[24],
-    paddingBottom: spacing[32],
+    paddingBottom: spacing[40],
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'baseline',
     paddingHorizontal: spacing[20],
-    marginBottom: spacing[12],
-    borderBottomWidth: 2,
+    marginBottom: spacing[16],
+    borderBottomWidth: 4,
     borderBottomColor: colors.ink,
     paddingBottom: spacing[8],
   },
   list: {
     paddingHorizontal: spacing[20],
-    gap: spacing[12],
+    gap: spacing[16],
+    paddingBottom: spacing[8],
   },
   skeletonRow: {
     flexDirection: 'row',
@@ -100,7 +99,6 @@ const styles = StyleSheet.create({
   skeletonCard: {
     width: 180,
     height: 220,
-    borderRadius: 4,
     backgroundColor: colors.ink + '10',
   },
 });

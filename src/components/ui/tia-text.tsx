@@ -1,4 +1,4 @@
-import { Text, TextProps, StyleSheet } from 'react-native';
+import { Text, TextProps } from 'react-native';
 import { fontFamilies, fontSizes } from '@/src/constants/typography';
 import { colors } from '@/src/constants/colors';
 import type { FontVariant } from '@/src/constants/typography';
@@ -10,6 +10,22 @@ type TiaTextProps = TextProps & {
   uppercase?: boolean;
 };
 
+const defaultSizes: Record<FontVariant, keyof typeof fontSizes> = {
+  display: '3xl',
+  displayHeavy: '5xl',
+  displayItalic: '5xl',
+  label: 'md',
+  labelHeavy: 'md',
+  body: 'md',
+  bodyItalic: 'md',
+  wordmark: '3xl',
+};
+
+const autoUppercase: Partial<Record<FontVariant, boolean>> = {
+  wordmark: true,
+  labelHeavy: true,
+};
+
 export const TiaText = ({
   variant = 'body',
   size,
@@ -18,22 +34,18 @@ export const TiaText = ({
   style,
   children,
   ...props
-}: TiaTextProps) => {
-  const defaultSize = variant === 'display' ? '3xl' : variant === 'label' || variant === 'labelHeavy' ? 'md' : 'md';
-
-  return (
-    <Text
-      style={[
-        {
-          fontFamily: fontFamilies[variant],
-          fontSize: fontSizes[size ?? defaultSize],
-          color,
-          textTransform: uppercase || variant === 'display' ? 'uppercase' : 'none',
-        },
-        style,
-      ]}
-      {...props}>
-      {children}
-    </Text>
-  );
-};
+}: TiaTextProps) => (
+  <Text
+    style={[
+      {
+        fontFamily: fontFamilies[variant],
+        fontSize: fontSizes[size ?? defaultSizes[variant]],
+        color,
+        textTransform: uppercase || autoUppercase[variant] ? 'uppercase' : 'none',
+      },
+      style,
+    ]}
+    {...props}>
+    {children}
+  </Text>
+);

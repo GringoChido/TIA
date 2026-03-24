@@ -8,15 +8,15 @@ import { borders } from '@/src/constants/borders';
 import { spacing } from '@/src/constants/spacing';
 import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaBadge } from '@/src/components/ui/tia-badge';
-import { TiaButton } from '@/src/components/ui/tia-button';
 import { TiaPhoto } from '@/src/components/ui/tia-photo';
+import { TiaShadow } from '@/src/components/ui/tia-shadow';
 import { useSupabasePlace } from '@/src/hooks/use-supabase-places';
 
 const categoryColors: Record<string, string> = {
   eat: colors.tomato,
-  drink: colors.marigold,
-  do: colors.cobalt,
-  stay: colors.cobalt,
+  drink: colors.cobalt,
+  do: colors.sage,
+  stay: colors.marigold,
 };
 
 export default function ListingDetailScreen() {
@@ -47,66 +47,62 @@ export default function ListingDetailScreen() {
   return (
     <View style={styles.container}>
       <ScrollView bounces={false}>
-        {/* PHOTO SLOT: detail-hero-[id]
-           Real photos: the actual place.
-           eat → restaurant courtyard, signature dish, candlelit table
-           drink → bar interior, mezcal shelf, crowd scene
-           do → the location itself in best light
-           stay → hotel facade or most beautiful interior space
-           Priority: always show people enjoying the space. Life in frame. */}
+        {/* Hero */}
         <View style={[styles.hero, { paddingTop: insets.top }]}>
           <TiaPhoto
             slot={`detail-hero-${place.id}`}
-            src={place.imageUrl ?? `https://picsum.photos/1400/280?random=${place.id}`}
+            src={place.imageUrl ?? `https://images.unsplash.com/photo-1518638150340-f706e86654de?w=1200&q=85&auto=format&random=${place.id}`}
             width="100%"
             height={280}
             overlay={heroColor}
-            overlayOpacity={0.3}
+            risograph
             alt={`${place.name} hero photo`}
             fill
           />
           <Pressable onPress={() => router.back()} style={styles.backButton}>
-            <TiaText variant="display" size="xl" color={colors.cream}>
-              ← {t('listing.back')}
-            </TiaText>
+            <View style={styles.backButtonInner}>
+              <TiaText variant="labelHeavy" size="sm" color={colors.ink}>
+                ← {t('listing.back')}
+              </TiaText>
+            </View>
           </Pressable>
-          <TiaText variant="display" size="4xl" color={colors.cream} style={styles.heroName}>
+          <TiaText variant="displayItalic" size="4xl" color={colors.cream} style={styles.heroName}>
             {place.name}
           </TiaText>
+          {/* Soul Score stamp */}
+          <View style={styles.soulScore}>
+            <View style={styles.soulScoreInner}>
+              <TiaText variant="label" size="xs" color={colors.ink}>TIA</TiaText>
+              <TiaText variant="wordmark" size="4xl" color={colors.ink} style={styles.scoreNum}>
+                98
+              </TiaText>
+            </View>
+          </View>
         </View>
+
+        {/* Tia Says */}
+        {getTiaNote() && (
+          <View style={styles.tiaSays}>
+            <TiaText variant="labelHeavy" size="xs" color={colors.tomato} uppercase>
+              TIA SAYS:
+            </TiaText>
+            <TiaText variant="display" size="lg" color={colors.ink} style={styles.tiaSaysText}>
+              {getTiaNote()}
+            </TiaText>
+          </View>
+        )}
 
         {/* Info */}
         <View style={styles.infoSection}>
-          <TiaText variant="display" size="4xl">{place.name}</TiaText>
           <View style={styles.metaRow}>
             <TiaBadge label={place.category} />
-            <TiaText variant="label" size="sm" color={colors.ink} style={styles.neighborhood}>
-              {place.neighborhood}
-            </TiaText>
-            <TiaText variant="label" size="sm" color={colors.ink}>
-              {'$'.repeat(place.priceRange)}
-            </TiaText>
+            {place.neighborhood && (
+              <TiaBadge label={place.neighborhood} color={colors.ink} textColor={colors.cream} />
+            )}
+            <TiaBadge label={'$'.repeat(place.priceRange)} color={colors.cream} textColor={colors.ink} />
           </View>
 
-          {/* Tia Says */}
-          {getTiaNote() && (
-            <View style={styles.tiaSays}>
-              <TiaText variant="display" size="lg" color={colors.marigold}>
-                {t('listing.tiaSays')}
-              </TiaText>
-              <TiaText variant="body" size="md" style={styles.tiaSaysText}>
-                {getTiaNote()}
-              </TiaText>
-            </View>
-          )}
-
-          {/* PHOTO SLOT: detail-gallery-[id]-[1/2/3]
-             Real photos: show different aspects of the place.
-             Photo 1: exterior or entrance
-             Photo 2: food/drink/activity close-up
-             Photo 3: atmosphere — people, light, vibe
-             These 3 photos together should tell the complete
-             story of why someone should go. */}
+          {/* Photo Gallery */}
           <FlatList
             horizontal
             data={[1, 2, 3]}
@@ -114,15 +110,18 @@ export default function ListingDetailScreen() {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.photoStrip}
             renderItem={({ item: idx }) => (
-              <TiaPhoto
-                slot={`detail-gallery-${place.id}-${idx}`}
-                src={`https://picsum.photos/180/140?random=${place.id}${idx}`}
-                width={180}
-                height={140}
-                alt={`${place.name} gallery photo ${idx}`}
-                borderRadius={4}
-                borderWidth={2}
-              />
+              <TiaShadow variant="standard">
+                <TiaPhoto
+                  slot={`detail-gallery-${place.id}-${idx}`}
+                  src={`https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=360&q=80&auto=format&random=${place.id}${idx}`}
+                  width={160}
+                  height={120}
+                  alt={`${place.name} gallery photo ${idx}`}
+                  borderWidth={2}
+                  risograph
+                  overlay={heroColor}
+                />
+              </TiaShadow>
             )}
           />
 
@@ -130,7 +129,7 @@ export default function ListingDetailScreen() {
           <View style={styles.details}>
             {place.hours && (
               <View style={styles.detailRow}>
-                <TiaText variant="label" size="sm" uppercase>{t('listing.hours')}</TiaText>
+                <TiaText variant="labelHeavy" size="xs" color={colors.ink} uppercase>{t('listing.hours')}</TiaText>
                 <TiaText variant="body" size="md">{place.hours}</TiaText>
               </View>
             )}
@@ -138,7 +137,7 @@ export default function ListingDetailScreen() {
               <Pressable
                 style={styles.detailRow}
                 onPress={() => Linking.openURL(`maps:?q=${encodeURIComponent(place.address!)}`)}>
-                <TiaText variant="label" size="sm" uppercase>{t('listing.address')}</TiaText>
+                <TiaText variant="labelHeavy" size="xs" color={colors.ink} uppercase>{t('listing.address')}</TiaText>
                 <TiaText variant="body" size="md" color={colors.cobalt}>{place.address}</TiaText>
               </Pressable>
             )}
@@ -146,7 +145,7 @@ export default function ListingDetailScreen() {
               <Pressable
                 style={styles.detailRow}
                 onPress={() => Linking.openURL(`tel:${place.phone}`)}>
-                <TiaText variant="label" size="sm" uppercase>{t('listing.phone')}</TiaText>
+                <TiaText variant="labelHeavy" size="xs" color={colors.ink} uppercase>{t('listing.phone')}</TiaText>
                 <TiaText variant="body" size="md" color={colors.cobalt}>{place.phone}</TiaText>
               </Pressable>
             )}
@@ -154,7 +153,7 @@ export default function ListingDetailScreen() {
               <Pressable
                 style={styles.detailRow}
                 onPress={() => Linking.openURL(place.website!)}>
-                <TiaText variant="label" size="sm" uppercase>{t('listing.website')}</TiaText>
+                <TiaText variant="labelHeavy" size="xs" color={colors.ink} uppercase>{t('listing.website')}</TiaText>
                 <TiaText variant="body" size="md" color={colors.cobalt}>{place.website}</TiaText>
               </Pressable>
             )}
@@ -164,13 +163,15 @@ export default function ListingDetailScreen() {
 
       {/* Save Button */}
       <View style={[styles.saveBar, { paddingBottom: insets.bottom + spacing[8] }]}>
-        <Pressable
-          onPress={() => toggleSavePlace(place.id)}
-          style={[styles.saveButton, saved && styles.saveButtonActive]}>
-          <TiaText variant="label" size="lg" color={saved ? colors.cream : colors.ink} uppercase>
-            {saved ? `❤️ ${t('saved.saved')}` : `♡ ${t('saved.save')}`}
-          </TiaText>
-        </Pressable>
+        <TiaShadow variant={saved ? 'hero' : 'standard'}>
+          <Pressable
+            onPress={() => toggleSavePlace(place.id)}
+            style={[styles.saveButton, saved && styles.saveButtonActive]}>
+            <TiaText variant="labelHeavy" size="lg" color={saved ? colors.cream : colors.ink} uppercase>
+              {saved ? `❤️ ${t('saved.saved')}` : `♡ ${t('saved.save')}`}
+            </TiaText>
+          </Pressable>
+        </TiaShadow>
       </View>
     </View>
   );
@@ -193,10 +194,54 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  heroName: {},
+  heroName: {
+    textShadow: '2px 2px 0px #1A1008',
+  },
   backButton: {
     paddingTop: spacing[12],
     alignSelf: 'flex-start',
+  },
+  backButtonInner: {
+    backgroundColor: colors.cream,
+    borderWidth: borders.width,
+    borderColor: colors.ink,
+    paddingVertical: spacing[8],
+    paddingHorizontal: spacing[12],
+  },
+  soulScore: {
+    position: 'absolute',
+    top: spacing[48],
+    right: spacing[16],
+    transform: [{ rotate: '15deg' }],
+  },
+  soulScoreInner: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: colors.marigold,
+    borderWidth: borders.width,
+    borderColor: colors.ink,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  scoreNum: {
+    lineHeight: 32,
+    marginTop: -4,
+  },
+  tiaSays: {
+    marginHorizontal: spacing[20],
+    marginTop: spacing[20],
+    paddingVertical: spacing[20],
+    paddingHorizontal: spacing[16],
+    backgroundColor: colors.marigold + '1A',
+    borderTopWidth: borders.width,
+    borderBottomWidth: borders.width,
+    borderColor: colors.ink,
+    gap: spacing[8],
+  },
+  tiaSaysText: {
+    lineHeight: 28,
+    fontStyle: 'italic',
   },
   infoSection: {
     padding: spacing[20],
@@ -205,24 +250,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing[8],
-    marginTop: spacing[8],
-  },
-  neighborhood: {
-    opacity: 0.7,
-  },
-  tiaSays: {
-    marginTop: spacing[24],
-    borderLeftWidth: 4,
-    borderLeftColor: colors.marigold,
-    paddingLeft: spacing[16],
-    gap: spacing[8],
-  },
-  tiaSaysText: {
-    lineHeight: 24,
+    flexWrap: 'wrap',
   },
   photoStrip: {
-    gap: 10,
+    gap: spacing[12],
     marginTop: spacing[24],
+    paddingBottom: spacing[8],
   },
   details: {
     marginTop: spacing[24],
@@ -231,20 +264,19 @@ const styles = StyleSheet.create({
   detailRow: {
     gap: spacing[4],
     paddingBottom: spacing[12],
-    borderBottomWidth: 1,
+    borderBottomWidth: 2,
     borderBottomColor: colors.ink + '15',
   },
   saveBar: {
     paddingHorizontal: spacing[20],
     paddingTop: spacing[8],
-    borderTopWidth: borders.width,
-    borderTopColor: borders.color,
+    borderTopWidth: 4,
+    borderTopColor: colors.ink,
     backgroundColor: colors.cream,
   },
   saveButton: {
     borderWidth: borders.width,
     borderColor: borders.color,
-    borderRadius: borders.radius.md,
     paddingVertical: spacing[16],
     alignItems: 'center',
     backgroundColor: colors.cream,

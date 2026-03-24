@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { View, FlatList, StyleSheet } from 'react-native';
+import { View, FlatList, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '@/src/context/app-context';
 import { colors } from '@/src/constants/colors';
@@ -9,6 +10,7 @@ import { spacing } from '@/src/constants/spacing';
 import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaChip } from '@/src/components/ui/tia-chip';
 import { TiaCard } from '@/src/components/ui/tia-card';
+import { OtomiBird } from '@/src/components/decorative/otomi-bird';
 import { useSupabasePlaces } from '@/src/hooks/use-supabase-places';
 import { useSupabaseEvents } from '@/src/hooks/use-supabase-events';
 import type { TiaEvent } from '@/src/types/event';
@@ -17,6 +19,7 @@ type SavedTab = 'places' | 'events';
 
 export default function SavedScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { t, i18n } = useTranslation();
   const { savedPlaceIds, savedEventIds } = useApp();
   const [activeTab, setActiveTab] = useState<SavedTab>('places');
@@ -32,11 +35,25 @@ export default function SavedScreen() {
     return event.nameEn;
   };
 
-  const colorBlocks = [colors.cobalt, colors.marigold, colors.tomato];
+  const colorBlocks = [colors.cobalt, colors.tomato, colors.sage, colors.marigold, colors.dusk];
+
+  const emptyState = (
+    <View style={styles.emptyState}>
+      <OtomiBird size={120} color={colors.sage} />
+      <TiaText variant="displayItalic" size="xl" color={colors.ink} style={styles.emptyTitle}>
+        Nothing saved yet.
+      </TiaText>
+      <Pressable onPress={() => router.push('/(tabs)/ask')}>
+        <TiaText variant="label" size="sm" color={colors.tomato} style={styles.emptyLink}>
+          Ask Tia where to start →
+        </TiaText>
+      </Pressable>
+    </View>
+  );
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <TiaText variant="display" size="3xl" style={styles.title}>
+      <TiaText variant="displayHeavy" size="4xl" style={styles.title}>
         {t('tabs.saved')}
       </TiaText>
 
@@ -76,13 +93,7 @@ export default function SavedScreen() {
               />
             )}
           />
-        ) : (
-          <View style={styles.emptyState}>
-            <TiaText variant="body" size="lg" color={colors.ink} style={styles.emptyText}>
-              {t('saved.empty')}
-            </TiaText>
-          </View>
-        )
+        ) : emptyState
       ) : savedEvents.length > 0 ? (
         <FlatList
           data={savedEvents}
@@ -90,25 +101,19 @@ export default function SavedScreen() {
           contentContainerStyle={styles.list}
           renderItem={({ item }) => (
             <View style={styles.eventCard}>
-              <TiaText variant="display" size="xl" color={colors.cobalt}>
+              <TiaText variant="wordmark" size="4xl" color={colors.tomato}>
                 {new Date(item.date + 'T12:00:00').getDate()}
               </TiaText>
               <View style={styles.eventInfo}>
-                <TiaText variant="label" size="md">{getEventName(item)}</TiaText>
-                <TiaText variant="body" size="sm" color={colors.ink} style={styles.eventMeta}>
+                <TiaText variant="display" size="md">{getEventName(item)}</TiaText>
+                <TiaText variant="body" size="sm" color={colors.dust}>
                   {item.time} · {item.locationName}
                 </TiaText>
               </View>
             </View>
           )}
         />
-      ) : (
-        <View style={styles.emptyState}>
-          <TiaText variant="body" size="lg" color={colors.ink} style={styles.emptyText}>
-            {t('saved.empty')}
-          </TiaText>
-        </View>
-      )}
+      ) : emptyState}
     </View>
   );
 }
@@ -146,24 +151,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing[40],
+    gap: spacing[16],
   },
-  emptyText: {
+  emptyTitle: {
     textAlign: 'center',
-    opacity: 0.5,
+  },
+  emptyLink: {
+    textDecorationLine: 'underline',
   },
   eventCard: {
     flexDirection: 'row',
     gap: spacing[12],
     paddingVertical: spacing[12],
-    borderBottomWidth: 1,
+    borderBottomWidth: 2,
     borderBottomColor: colors.ink + '15',
     alignItems: 'center',
   },
   eventInfo: {
     flex: 1,
     gap: spacing[2],
-  },
-  eventMeta: {
-    opacity: 0.6,
   },
 });

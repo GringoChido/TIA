@@ -1,20 +1,26 @@
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { colors } from '@/src/constants/colors';
 import { WordmarkHeader } from '@/src/components/home/wordmark-header';
-import { ModeToggle } from '@/src/components/home/mode-toggle';
-import { AskBar } from '@/src/components/home/ask-bar';
+import { HeroSection } from '@/src/components/home/hero-section';
+import { ActionGrid } from '@/src/components/home/action-grid';
+import { PapelPicadoBanner } from '@/src/components/decorative/papel-picado-banner';
 import { TonightStrip } from '@/src/components/home/tonight-strip';
-import { ExploreChips } from '@/src/components/home/explore-chips';
+import { TiasEdit } from '@/src/components/home/tias-edit';
+import { BeyondTheCity } from '@/src/components/home/beyond-the-city';
 import { TiasPicks } from '@/src/components/home/tias-picks';
+
+const { width: SCREEN_W } = Dimensions.get('window');
 
 export default function HomeScreen() {
   return (
     <ScrollView style={styles.container} bounces={false}>
       <WordmarkHeader />
-      <ModeToggle />
-      <AskBar />
+      <HeroSection />
+      <PapelPicadoBanner width={SCREEN_W} height={24} />
+      <ActionGrid />
       <TonightStrip />
-      <ExploreChips />
+      <TiasEdit />
+      <BeyondTheCity />
       <TiasPicks />
     </ScrollView>
   );
