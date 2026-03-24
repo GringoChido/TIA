@@ -70,10 +70,10 @@ export const BeyondTheCity = () => (
             <TiaPhoto
               slot={`experience-${item.id}`}
               src={item.photo}
-              width={160}
-              height={220}
+              width={200}
+              height={280}
               overlay={item.overlayColor}
-              overlayOpacity={0.35}
+              overlayOpacity={0.25}
               risograph
               alt={item.name}
             />
@@ -116,8 +116,8 @@ const styles = StyleSheet.create({
     paddingBottom: spacing[8],
   },
   card: {
-    width: 160,
-    height: 220,
+    width: 200,
+    height: 280,
     borderWidth: borders.width,
     borderColor: colors.ink,
     overflow: 'hidden',

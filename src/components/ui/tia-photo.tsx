@@ -14,6 +14,7 @@ type TiaPhotoProps = {
   borderWidth?: number;
   fill?: boolean;
   risograph?: boolean;
+  immersive?: boolean;
 };
 
 export const TiaPhoto = ({
@@ -28,6 +29,7 @@ export const TiaPhoto = ({
   borderWidth,
   fill = false,
   risograph = false,
+  immersive = false,
 }: TiaPhotoProps) => {
   const effectiveOverlayOpacity = risograph ? 0.55 : overlayOpacity;
 
@@ -36,11 +38,12 @@ export const TiaPhoto = ({
       style={[
         styles.container,
         {
-          width: width === '100%' ? '100%' : width,
-          height,
-          borderRadius,
-          borderWidth: borderWidth ?? 0,
-          borderColor: borderWidth ? borders.color : 'transparent',
+          width: immersive ? '100%' : width === '100%' ? '100%' : width,
+          height: immersive ? undefined : height,
+          aspectRatio: immersive ? 16 / 9 : undefined,
+          borderRadius: immersive ? 0 : borderRadius,
+          borderWidth: immersive ? 0 : (borderWidth ?? 0),
+          borderColor: borderWidth && !immersive ? borders.color : 'transparent',
         },
         fill && styles.fill,
       ]}

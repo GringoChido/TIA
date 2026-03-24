@@ -3,71 +3,74 @@ import { useTranslation } from 'react-i18next';
 import { colors } from '@/src/constants/colors';
 import { spacing } from '@/src/constants/spacing';
 import { TiaText } from '@/src/components/ui/tia-text';
-import { AgaveSilhouette } from '@/src/components/decorative/agave-silhouette';
+import { TiaPhoto } from '@/src/components/ui/tia-photo';
 import { ModeToggle } from './mode-toggle';
 import { AskBar } from './ask-bar';
 
 const { width: SCREEN_W } = Dimensions.get('window');
+const HERO_HEIGHT = 400;
+
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1585501473842-f68f84929284?w=1200&q=85&auto=format';
 
 export const HeroSection = () => {
   const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
-      {/* Background agave decoration */}
-      <View style={styles.agaveBg}>
-        <AgaveSilhouette size={SCREEN_W * 0.7} color={colors.tomato} opacity={0.05} />
-      </View>
+      <TiaPhoto
+        slot="hero-bg"
+        src={HERO_IMAGE}
+        width="100%"
+        height={HERO_HEIGHT}
+        overlay={colors.night}
+        overlayOpacity={0.5}
+        alt="San Miguel de Allende rooftop view"
+        fill
+      />
 
-      {/* Eyebrow */}
-      <View style={styles.eyebrowRow}>
-        <View style={styles.eyebrowLine} />
-        <TiaText variant="labelHeavy" size="xs" color={colors.ink} style={styles.eyebrow}>
-          YOUR LOCAL GUIDE · SMA
-        </TiaText>
-      </View>
-
-      {/* Hero headline */}
-      <View style={styles.headline}>
-        <TiaText variant="displayHeavy" color={colors.ink} style={styles.headlineText}>
-          FIND THE
-        </TiaText>
-        <View style={styles.soulRow}>
-          <TiaText variant="displayItalic" color={colors.tomato} style={styles.headlineText}>
-            SOUL.
+      <View style={styles.content}>
+        <View style={styles.eyebrowRow}>
+          <View style={styles.eyebrowLine} />
+          <TiaText variant="labelHeavy" size="xs" color={colors.cream} style={styles.eyebrow}>
+            YOUR LOCAL GUIDE · SMA
           </TiaText>
-          <View style={styles.soulUnderline} />
         </View>
+
+        <View style={styles.headline}>
+          <TiaText variant="displayHeavy" color={colors.cream} style={styles.headlineText}>
+            FIND THE
+          </TiaText>
+          <View style={styles.soulRow}>
+            <TiaText variant="displayItalic" color={colors.marigold} style={styles.headlineText}>
+              SOUL.
+            </TiaText>
+            <View style={styles.soulUnderline} />
+          </View>
+        </View>
+
+        <TiaText variant="bodyItalic" size="md" color={colors.cream + 'CC'} style={styles.subCopy}>
+          San Miguel de Allende — where every alley holds a mezcalería and every rooftop holds the Parroquia.
+        </TiaText>
+
+        <ModeToggle />
+        <AskBar />
       </View>
-
-      {/* Sub-copy */}
-      <TiaText variant="bodyItalic" size="md" color={colors.dust} style={styles.subCopy}>
-        San Miguel de Allende — where every alley holds a mezcalería and every rooftop holds the Parroquia.
-      </TiaText>
-
-      {/* Visitor/Local toggle */}
-      <ModeToggle />
-
-      {/* Ask bar */}
-      <AskBar />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: spacing[20],
-    paddingTop: spacing[24],
-    paddingBottom: spacing[24],
-    backgroundColor: colors.cream,
+    height: HERO_HEIGHT,
     position: 'relative',
     overflow: 'hidden',
   },
-  agaveBg: {
-    position: 'absolute',
-    left: -40,
-    top: -20,
-    opacity: 1,
+  content: {
+    ...StyleSheet.absoluteFillObject,
+    paddingHorizontal: spacing[20],
+    paddingTop: spacing[48],
+    paddingBottom: spacing[24],
+    justifyContent: 'flex-end',
   },
   eyebrowRow: {
     flexDirection: 'row',
@@ -78,7 +81,7 @@ const styles = StyleSheet.create({
   eyebrowLine: {
     width: 40,
     height: 2,
-    backgroundColor: colors.tomato,
+    backgroundColor: colors.marigold,
   },
   eyebrow: {
     letterSpacing: 3,
@@ -101,7 +104,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: -20,
     height: 4,
-    backgroundColor: colors.tomato,
+    backgroundColor: colors.marigold,
   },
   subCopy: {
     maxWidth: 360,

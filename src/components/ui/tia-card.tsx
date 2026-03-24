@@ -34,16 +34,20 @@ export const TiaCard = ({
 }: TiaCardProps) => {
   const content = (
     <View style={[styles.card, style]}>
-      <View style={styles.colorBlock}>
-        <TiaPhoto
-          slot={`place-card-${id}`}
-          src={imageUrl ?? `https://picsum.photos/300/160?random=${id}`}
-          width="100%"
-          height={160}
-          overlay={colorBlock}
-          risograph
-          alt={`${name} - ${category}`}
-        />
+      <TiaPhoto
+        slot={`place-card-${id}`}
+        src={imageUrl ?? `https://picsum.photos/300/240?random=${id}`}
+        width="100%"
+        height={240}
+        overlay={colorBlock}
+        overlayOpacity={0.25}
+        risograph
+        alt={`${name} - ${category}`}
+      />
+      {/* Dark gradient at bottom for text legibility */}
+      <View style={styles.gradient} />
+      {/* Content overlay */}
+      <View style={styles.overlay}>
         {tiaApproved && (
           <View style={styles.badge}>
             <TiaText variant="labelHeavy" size="xs" color={colors.cream} uppercase>
@@ -51,14 +55,14 @@ export const TiaCard = ({
             </TiaText>
           </View>
         )}
-      </View>
-      <View style={styles.body}>
-        <TiaText variant="display" size="lg" numberOfLines={2}>
-          {name}
-        </TiaText>
-        <TiaText variant="label" size="xs" color={colors.dust} style={styles.meta}>
-          {neighborhood ? `${neighborhood} · ${category}` : category}
-        </TiaText>
+        <View style={styles.bottom}>
+          <TiaText variant="display" size="lg" color={colors.cream} numberOfLines={2}>
+            {name}
+          </TiaText>
+          <TiaText variant="label" size="xs" color={colors.cream + 'B3'}>
+            {neighborhood ? `${neighborhood} · ${category}` : category}
+          </TiaText>
+        </View>
       </View>
     </View>
   );
@@ -86,28 +90,35 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: borders.width,
     borderColor: borders.color,
-    backgroundColor: colors.cream,
+    backgroundColor: colors.ink,
     overflow: 'hidden',
-    width: 180,
-  },
-  colorBlock: {
-    height: 160,
+    width: 200,
+    height: 240,
     position: 'relative',
   },
-  badge: {
+  gradient: {
     position: 'absolute',
-    top: spacing[8],
-    right: spacing[8],
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: '50%',
+    backgroundColor: colors.night,
+    opacity: 0.7,
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'space-between',
+    padding: spacing[12],
+  },
+  badge: {
+    alignSelf: 'flex-end',
     backgroundColor: colors.tomato,
     paddingVertical: spacing[2],
     paddingHorizontal: spacing[8],
     borderWidth: borders.width,
     borderColor: borders.color,
   },
-  body: {
-    padding: spacing[12],
-  },
-  meta: {
-    marginTop: spacing[4],
+  bottom: {
+    gap: spacing[4],
   },
 });

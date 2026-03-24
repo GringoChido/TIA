@@ -1,4 +1,4 @@
-import { View, FlatList, Pressable, StyleSheet, Dimensions } from 'react-native';
+import { View, FlatList, Pressable, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { colors } from '@/src/constants/colors';
@@ -8,11 +8,9 @@ import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaPhoto } from '@/src/components/ui/tia-photo';
 import { TiaShadow } from '@/src/components/ui/tia-shadow';
 import { TiaBadge } from '@/src/components/ui/tia-badge';
-import { PapelPicadoBanner } from '@/src/components/decorative/papel-picado-banner';
 import { useSupabaseEvents } from '@/src/hooks/use-supabase-events';
 import type { TiaEvent } from '@/src/types/event';
 
-const { width: SCREEN_W } = Dimensions.get('window');
 const today = new Date().toISOString().split('T')[0];
 
 export const TonightStrip = () => {
@@ -36,7 +34,6 @@ export const TonightStrip = () => {
 
   return (
     <View style={styles.wrapper}>
-      <PapelPicadoBanner width={SCREEN_W} height={24} />
       <View style={styles.container}>
         <View style={styles.header}>
           <TiaText variant="wordmark" size="5xl" color={colors.marigold}>

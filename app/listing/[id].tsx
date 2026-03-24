@@ -1,4 +1,5 @@
-import { View, ScrollView, Pressable, FlatList, StyleSheet, Linking } from 'react-native';
+import { useState } from 'react';
+import { View, ScrollView, Pressable, FlatList, StyleSheet, Linking, Dimensions } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +11,11 @@ import { TiaText } from '@/src/components/ui/tia-text';
 import { TiaBadge } from '@/src/components/ui/tia-badge';
 import { TiaPhoto } from '@/src/components/ui/tia-photo';
 import { TiaShadow } from '@/src/components/ui/tia-shadow';
+import { PhotoGalleryModal } from '@/src/components/ui/photo-gallery-modal';
 import { useSupabasePlace } from '@/src/hooks/use-supabase-places';
+
+const { width: SCREEN_W } = Dimensions.get('window');
+const HERO_HEIGHT = 360;
 
 const categoryColors: Record<string, string> = {
   eat: colors.tomato,
@@ -19,12 +24,25 @@ const categoryColors: Record<string, string> = {
   stay: colors.marigold,
 };
 
+const buildGalleryPhotos = (placeId: string, imageUrl?: string) => {
+  const base = imageUrl ?? `https://images.unsplash.com/photo-1518638150340-f706e86654de?w=1200&q=85&auto=format&random=${placeId}`;
+  return [
+    base,
+    `https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80&auto=format&random=${placeId}1`,
+    `https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=800&q=80&auto=format&random=${placeId}2`,
+    `https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80&auto=format&random=${placeId}3`,
+    `https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&random=${placeId}4`,
+  ];
+};
+
 export default function ListingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t, i18n } = useTranslation();
   const { isPlaceSaved, toggleSavePlace } = useApp();
+  const [galleryVisible, setGalleryVisible] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
 
   const { place, loading } = useSupabasePlace(id);
   if (loading || !place) {
@@ -37,6 +55,7 @@ export default function ListingDetailScreen() {
 
   const saved = isPlaceSaved(place.id);
   const heroColor = categoryColors[place.category] ?? colors.cobalt;
+  const galleryPhotos = buildGalleryPhotos(place.id, place.imageUrl ?? undefined);
 
   const getTiaNote = () => {
     if (i18n.language === 'es') return place.tiaNoteEs;
@@ -44,41 +63,56 @@ export default function ListingDetailScreen() {
     return place.tiaNoteEn;
   };
 
+  const openGallery = (index: number) => {
+    setGalleryIndex(index);
+    setGalleryVisible(true);
+  };
+
   return (
     <View style={styles.container}>
       <ScrollView bounces={false}>
-        {/* Hero */}
-        <View style={[styles.hero, { paddingTop: insets.top }]}>
-          <TiaPhoto
-            slot={`detail-hero-${place.id}`}
-            src={place.imageUrl ?? `https://images.unsplash.com/photo-1518638150340-f706e86654de?w=1200&q=85&auto=format&random=${place.id}`}
-            width="100%"
-            height={280}
-            overlay={heroColor}
-            risograph
-            alt={`${place.name} hero photo`}
-            fill
-          />
-          <Pressable onPress={() => router.back()} style={styles.backButton}>
-            <View style={styles.backButtonInner}>
-              <TiaText variant="labelHeavy" size="sm" color={colors.ink}>
-                ← {t('listing.back')}
+        {/* Hero — full-bleed, taller */}
+        <Pressable onPress={() => openGallery(0)}>
+          <View style={[styles.hero, { paddingTop: insets.top }]}>
+            <TiaPhoto
+              slot={`detail-hero-${place.id}`}
+              src={galleryPhotos[0]}
+              width="100%"
+              height={HERO_HEIGHT}
+              overlay={heroColor}
+              overlayOpacity={0.3}
+              risograph
+              alt={`${place.name} hero photo`}
+              fill
+            />
+            <Pressable onPress={() => router.back()} style={styles.backButton}>
+              <View style={styles.backButtonInner}>
+                <TiaText variant="labelHeavy" size="sm" color={colors.ink}>
+                  ← {t('listing.back')}
+                </TiaText>
+              </View>
+            </Pressable>
+            <View style={styles.heroBottom}>
+              <TiaText variant="displayItalic" size="4xl" color={colors.cream} style={styles.heroName}>
+                {place.name}
               </TiaText>
+              <View style={styles.photoCount}>
+                <TiaText variant="label" size="xs" color={colors.cream}>
+                  📷 {galleryPhotos.length}
+                </TiaText>
+              </View>
             </View>
-          </Pressable>
-          <TiaText variant="displayItalic" size="4xl" color={colors.cream} style={styles.heroName}>
-            {place.name}
-          </TiaText>
-          {/* Soul Score stamp */}
-          <View style={styles.soulScore}>
-            <View style={styles.soulScoreInner}>
-              <TiaText variant="label" size="xs" color={colors.ink}>TIA</TiaText>
-              <TiaText variant="wordmark" size="4xl" color={colors.ink} style={styles.scoreNum}>
-                98
-              </TiaText>
+            {/* Soul Score stamp */}
+            <View style={styles.soulScore}>
+              <View style={styles.soulScoreInner}>
+                <TiaText variant="label" size="xs" color={colors.ink}>TIA</TiaText>
+                <TiaText variant="wordmark" size="4xl" color={colors.ink} style={styles.scoreNum}>
+                  98
+                </TiaText>
+              </View>
             </View>
           </View>
-        </View>
+        </Pressable>
 
         {/* Tia Says */}
         {getTiaNote() && (
@@ -102,26 +136,32 @@ export default function ListingDetailScreen() {
             <TiaBadge label={'$'.repeat(place.priceRange)} color={colors.cream} textColor={colors.ink} />
           </View>
 
-          {/* Photo Gallery */}
+          {/* Swipeable Photo Gallery */}
           <FlatList
             horizontal
-            data={[1, 2, 3]}
-            keyExtractor={(item) => String(item)}
+            pagingEnabled
+            data={galleryPhotos.slice(1)}
+            keyExtractor={(_, idx) => String(idx)}
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.photoStrip}
-            renderItem={({ item: idx }) => (
-              <TiaShadow variant="standard">
-                <TiaPhoto
-                  slot={`detail-gallery-${place.id}-${idx}`}
-                  src={`https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=360&q=80&auto=format&random=${place.id}${idx}`}
-                  width={160}
-                  height={120}
-                  alt={`${place.name} gallery photo ${idx}`}
-                  borderWidth={2}
-                  risograph
-                  overlay={heroColor}
-                />
-              </TiaShadow>
+            snapToInterval={SCREEN_W * 0.7 + spacing[12]}
+            decelerationRate="fast"
+            renderItem={({ item: photoUrl, index }) => (
+              <Pressable onPress={() => openGallery(index + 1)}>
+                <TiaShadow variant="standard">
+                  <TiaPhoto
+                    slot={`detail-gallery-${place.id}-${index}`}
+                    src={photoUrl}
+                    width={SCREEN_W * 0.7}
+                    height={200}
+                    alt={`${place.name} gallery photo ${index + 1}`}
+                    borderWidth={2}
+                    risograph
+                    overlay={heroColor}
+                    overlayOpacity={0.15}
+                  />
+                </TiaShadow>
+              </Pressable>
             )}
           />
 
@@ -173,6 +213,15 @@ export default function ListingDetailScreen() {
           </Pressable>
         </TiaShadow>
       </View>
+
+      {/* Full-screen photo gallery modal */}
+      <PhotoGalleryModal
+        visible={galleryVisible}
+        photos={galleryPhotos}
+        initialIndex={galleryIndex}
+        onClose={() => setGalleryVisible(false)}
+        placeName={place.name}
+      />
     </View>
   );
 }
@@ -187,15 +236,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   hero: {
-    height: 280,
+    height: HERO_HEIGHT,
     justifyContent: 'space-between',
     paddingHorizontal: spacing[20],
     paddingBottom: spacing[20],
     position: 'relative',
     overflow: 'hidden',
   },
+  heroBottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+  },
   heroName: {
-    textShadow: '2px 2px 0px #1A1008',
+    flex: 1,
+  },
+  photoCount: {
+    backgroundColor: colors.ink + '80',
+    paddingVertical: spacing[4],
+    paddingHorizontal: spacing[8],
+    borderRadius: 4,
   },
   backButton: {
     paddingTop: spacing[12],
